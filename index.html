@@ -46,8 +46,10 @@
     }
 
     .reveal {
-      opacity: 1;
-      transform: translateY(0);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .reveal.visible {
       opacity: 1;
@@ -63,4 +65,356 @@
     }
 
     .card-glow:hover {
-      border-color:
+      border-color: rgba(34, 197, 94, 0.45);
+      box-shadow: 0 0 24px -6px rgba(34, 197, 94, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-amoled text-zinc-100 antialiased selection:bg-accent selection:text-black">
+
+  <div class="fixed inset-0 bg-grid pointer-events-none z-0"></div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-black/80 border-b border-borderDark">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 font-mono font-bold text-lg tracking-tight">
+        <span class="text-accent">&gt;_</span>
+        <span>The Indian Pengu</span>
+      </a>
+      <nav class="hidden sm:flex items-center gap-6 text-sm text-zinc-400">
+        <a href="#videos" class="hover:text-white transition-colors">Videos</a>
+        <a href="#rig" class="hover:text-white transition-colors">Rig Specs</a>
+        <a href="#about" class="hover:text-white transition-colors">About</a>
+        <a href="#links" class="hover:text-white transition-colors">Links</a>
+      </nav>
+      <a
+        href="https://www.youtube.com/@TheIndianPengu?sub_confirmation=1"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-4 py-1.5 rounded-full bg-accent text-black font-semibold text-sm hover:bg-green-400 transition-colors"
+      >
+        Subscribe
+      </a>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
+
+    <!-- Hero Section -->
+    <section class="py-20 sm:py-28 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="reveal visible space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-borderDark text-xs font-mono text-accent">
+          <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+          <span>Live on YouTube &bull; @TheIndianPengu</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight">
+          Linux, Benchmarks <br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent to-accentCyan">
+            &amp; Deep-Dive Tech.
+          </span>
+        </h1>
+
+        <p id="channel-description" class="text-zinc-400 text-lg max-w-xl leading-relaxed">
+          Welcome to <strong class="text-white">The Indian Pengu</strong> — exploring Linux distributions, dual-GPU workflows, KDE Plasma ricing, open-source tools, and honest hardware benchmarking.
+        </p>
+
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a
+            href="#videos"
+            class="px-6 py-3 rounded-lg bg-white text-black font-semibold hover:bg-zinc-200 transition-colors"
+          >
+            Watch Videos (40)
+          </a>
+          <a
+            href="https://www.youtube.com/@TheIndianPengu"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-6 py-3 rounded-lg bg-surface border border-borderDark text-white font-semibold hover:border-accent transition-colors"
+          >
+            Visit Channel &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Neofetch Terminal Window -->
+      <div class="reveal visible delay-150">
+        <div class="rounded-xl bg-surface border border-borderDark overflow-hidden shadow-2xl">
+          <div class="flex items-center justify-between px-4 py-3 bg-[#0f0f0f] border-b border-borderDark">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
+            </div>
+            <span class="font-mono text-xs text-zinc-500">neo@matrix: ~</span>
+            <div class="w-12"></div>
+          </div>
+
+          <div class="p-6 font-mono text-xs sm:text-sm space-y-2 leading-relaxed overflow-x-auto">
+            <p class="text-zinc-400">
+              <span class="text-accent font-semibold">neo@matrix</span>:<span class="text-accentCyan">~</span>$ neofetch --clean
+            </p>
+            <div class="pt-2 space-y-1">
+              <p><span class="text-accent font-semibold">OS:</span> <span class="text-zinc-200">CachyOS</span></p>
+              <p><span class="text-accent font-semibold">Kernel:</span> <span class="text-zinc-200">6.18.68-ogc1.1</span></p>
+              <p><span class="text-accent font-semibold">DE:</span> <span class="text-zinc-200">KDE Plasma</span></p>
+              <p><span class="text-accent font-semibold">CPU:</span> <span class="text-zinc-200">Intel Core i7-10700K</span></p>
+              <p><span class="text-accent font-semibold">GPU:</span> <span class="text-zinc-200">RTX 3070 &amp; GTX 1660 SUPER</span></p>
+              <p><span class="text-accent font-semibold">Memory:</span> <span class="text-zinc-200">16 GB DDR4</span></p>
+              <p><span class="text-accent font-semibold">Monitor:</span> <span class="text-zinc-200">LG UltraGear 32"</span></p>
+            </div>
+            <p class="pt-3 text-zinc-400">
+              <span class="text-accent font-semibold">neo@matrix</span>:<span class="text-accentCyan">~</span>$ <span class="inline-block w-2 h-4 bg-accent align-middle cursor-blink"></span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section id="videos" class="py-16 border-t border-borderDark">
+      <div class="reveal flex flex-col gap-5 mb-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 class="text-3xl font-bold tracking-tight">All Videos</h2>
+            <p id="video-count" class="text-zinc-400 mt-1 text-sm font-mono"></p>
+          </div>
+        </div>
+        <div id="filter-buttons" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="video-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Rig Specs Section -->
+    <section id="rig" class="py-16 border-t border-borderDark">
+      <div class="reveal mb-10">
+        <h2 class="text-3xl font-bold tracking-tight">Setup &amp; Rig Specs</h2>
+        <p class="text-zinc-400 mt-1">The daily driver powering benchmarks, editing, and experiments.</p>
+      </div>
+
+      <div class="reveal grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-5 rounded-xl bg-surface border border-borderDark card-glow transition-all">
+          <p class="font-mono text-xs text-accent uppercase tracking-wider mb-1">OS &amp; Desktop</p>
+          <p class="font-semibold text-white">CachyOS</p>
+          <p class="text-sm text-zinc-400">KDE Plasma &bull; Kernel 6.18.68-ogc1.1</p>
+        </div>
+        <div class="p-5 rounded-xl bg-surface border border-borderDark card-glow transition-all">
+          <p class="font-mono text-xs text-accent uppercase tracking-wider mb-1">Processor &amp; RAM</p>
+          <p class="font-semibold text-white">Intel Core i7-10700K</p>
+          <p class="text-sm text-zinc-400">16 GB DDR4</p>
+        </div>
+        <div class="p-5 rounded-xl bg-surface border border-borderDark card-glow transition-all">
+          <p class="font-mono text-xs text-accent uppercase tracking-wider mb-1">Graphics (Dual GPU)</p>
+          <p class="font-semibold text-white">NVIDIA RTX 3070</p>
+          <p class="text-sm text-zinc-400">+ GTX 1660 SUPER</p>
+        </div>
+        <div class="p-5 rounded-xl bg-surface border border-borderDark card-glow transition-all">
+          <p class="font-mono text-xs text-accent uppercase tracking-wider mb-1">Display</p>
+          <p class="font-semibold text-white">LG UltraGear 32"</p>
+          <p class="text-sm text-zinc-400">Primary Gaming &amp; Edit Display</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 border-t border-borderDark">
+      <div class="reveal max-w-3xl space-y-5">
+        <h2 class="text-3xl font-bold tracking-tight">About the Channel</h2>
+        <p class="text-zinc-400 text-lg leading-relaxed">
+          <strong class="text-white">The Indian Pengu</strong> is dedicated to practical Linux tutorials, honest performance benchmarks, open-source terminal tools, and getting the most out of your hardware without the bloat.
+        </p>
+      </div>
+    </section>
+
+    <!-- Community & Social Links -->
+    <section id="links" class="py-16 border-t border-borderDark">
+      <div class="reveal mb-10">
+        <h2 class="text-3xl font-bold tracking-tight">Community &amp; Links</h2>
+        <p class="text-zinc-400 mt-1">Connect, discuss builds, or support the channel.</p>
+      </div>
+
+      <div class="reveal grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <a href="https://www.youtube.com/@TheIndianPengu" target="_blank" rel="noopener noreferrer"
+           class="group p-6 rounded-xl bg-surface border border-borderDark card-glow transition-all flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-lg text-white group-hover:text-accent transition-colors">YouTube</h3>
+            <p class="text-sm text-zinc-400">@TheIndianPengu</p>
+          </div>
+          <span class="font-mono text-zinc-500 group-hover:text-accent transition-colors">&rarr;</span>
+        </a>
+
+        <a href="https://discord.gg/YOUR_INVITE_CODE" target="_blank" rel="noopener noreferrer"
+           class="group p-6 rounded-xl bg-surface border border-borderDark card-glow transition-all flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-lg text-white group-hover:text-accent transition-colors">Discord</h3>
+            <p class="text-sm text-zinc-400">Join the community server</p>
+          </div>
+          <span class="font-mono text-zinc-500 group-hover:text-accent transition-colors">&rarr;</span>
+        </a>
+
+        <a href="https://www.reddit.com/r/YOUR_SUBREDDIT_OR_USER" target="_blank" rel="noopener noreferrer"
+           class="group p-6 rounded-xl bg-surface border border-borderDark card-glow transition-all flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-lg text-white group-hover:text-accent transition-colors">Reddit</h3>
+            <p class="text-sm text-zinc-400">Discussions &amp; threads</p>
+          </div>
+          <span class="font-mono text-zinc-500 group-hover:text-accent transition-colors">&rarr;</span>
+        </a>
+
+        <a href="https://buymeacoffee.com/TheIndianPengu" target="_blank" rel="noopener noreferrer"
+           class="group p-6 rounded-xl bg-surface border border-borderDark card-glow transition-all flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-lg text-white group-hover:text-accent transition-colors">Buy Me a Coffee</h3>
+            <p class="text-sm text-zinc-400">Support future videos &amp; tests</p>
+          </div>
+          <span class="font-mono text-zinc-500 group-hover:text-accent transition-colors">&rarr;</span>
+        </a>
+
+        <a href="https://github.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer"
+           class="group p-6 rounded-xl bg-surface border border-borderDark card-glow transition-all flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-lg text-white group-hover:text-accent transition-colors">GitHub</h3>
+            <p class="text-sm text-zinc-400">Dotfiles, scripts &amp; configs</p>
+          </div>
+          <span class="font-mono text-zinc-500 group-hover:text-accent transition-colors">&rarr;</span>
+        </a>
+
+        <a href="mailto:you@example.com"
+           class="group p-6 rounded-xl bg-surface border border-borderDark card-glow transition-all flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-lg text-white group-hover:text-accent transition-colors">Business / Contact</h3>
+            <p class="text-sm text-zinc-400">you@example.com</p>
+          </div>
+          <span class="font-mono text-zinc-500 group-hover:text-accent transition-colors">&rarr;</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="relative z-10 border-t border-borderDark mt-16 py-8 text-center text-sm text-zinc-500 font-mono">
+    <p>&copy; <span id="year"></span> The Indian Pengu &bull; Built on AMOLED Black</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const VIDEOS = [
+      { title: "Which Linux Filesystem should you actually use? (ext4 vs Btrfs vs XFS vs ZFS)", category: "Guides", youtubeId: "TMDbVVNB5Os" },
+      { title: "GPU Screen Recorder on CachyOS! Record Linux Gameplay with Less Lag!", category: "Gaming", youtubeId: "XqaLl3OqOmc" },
+      { title: "I Created a YouTube Intro Using ONLY the Linux Terminal!", category: "Terminal & CLI", youtubeId: "40NK2vmQd08" },
+      { title: "Make Fastfetch Look AWESOME! Add Your Own Logo on Linux", category: "Terminal & CLI", youtubeId: "PSNykmcyZAE" },
+      { title: "CONTROL Resonant Gameplay on CachyOS Linux!", category: "Gaming", youtubeId: "pz6aRGUHdno" },
+      { title: "Is CachyOS the BEST for Minecraft? | Testing High-End Shaders", category: "Gaming", youtubeId: "op67GCeTG-4" },
+      { title: "I tried Minecraft on Linux and the sunset is unreal", category: "Gaming", youtubeId: "4p_lRpfoFs8" },
+      { title: "Bloodborne on Linux?! Running It on CachyOS 🔥", category: "Gaming", youtubeId: "sWsHw0J6t88" },
+      { title: "How to Enable Transparency in Kitty Terminal on Linux (Easy Guide)", category: "Terminal & CLI", youtubeId: "Q-y-WIT9CQQ" },
+      { title: "How to Enable Transparency in Alacritty Terminal | Glass Effect on Linux", category: "Terminal & CLI", youtubeId: "GdFSHeQ3-lo" },
+      { title: "Linux Gaming: Control Your Fans Like a Pro", category: "Hardware & VMs", youtubeId: "HWbyh1Meir8" },
+      { title: "The most ridiculous Linux terminal I've ever seen", category: "Terminal & CLI", youtubeId: "ds0pwgfiHcg" },
+      { title: "Wallpaper Engine on Linux KDE — Full Setup Guide (SteamOS Plugin)", category: "KDE & Ricing", youtubeId: "pK_cYiqK5WA" },
+      { title: "Resident Evil Requiem on Linux is INSANE | CachyOS Gaming Test", category: "Gaming", youtubeId: "kUHB328WkhY" },
+      { title: "Bat & Bat-Extras: A Better Cat Replacement (Real Examples)", category: "Terminal & CLI", youtubeId: "Mcqz1z5E5dE" },
+      { title: "Make Your Terminal Look INSANE 🔥 | Oh My Posh Setup on CachyOS KDE", category: "KDE & Ricing", youtubeId: "CH6rtXMWFJY" },
+      { title: "Make Fastfetch Look INSANE 🔥 Easy Presets Setup Guide", category: "Terminal & CLI", youtubeId: "yTzjw9w8W5g" },
+      { title: "Ventoy in 60 Seconds on Linux! Create Bootable USB FAST ⚡(No Rufus Needed)", category: "Guides", youtubeId: "221XZkL3L3c" },
+      { title: "GUI Tools That Make Distrobox INSANELY Easy", category: "AI & Containers", youtubeId: "7MKfaF8YEYc" },
+      { title: "Run ANY Linux Distro Inside Your System", category: "AI & Containers", youtubeId: "X2TjfbMtCIc" },
+      { title: "I ditched Hyprland for THIS", category: "KDE & Ricing", youtubeId: "Iuc7yf1c6JM" },
+      { title: "Install Hytale on Linux in 2 minutes", category: "Gaming", youtubeId: "Igo9SVPc7rw" },
+      { title: "OLLAMA on Linux with OPEN WEB UI !!", category: "AI & Containers", youtubeId: "-D6diugDlIg" },
+      { title: "Run Windows Apps on Linux Easily! 🐧 Bottles Tutorial (CachyOS)", category: "Guides", youtubeId: "JtyxqOlS6Ls" },
+      { title: "Share Any Folder with WinBoat on Linux (Fix WinBoat UI Limitation)", category: "Guides", youtubeId: "cqskjRadkI0" },
+      { title: "Install WinBoat on CachyOS | Run Windows Apps on Linux (Easy Method)", category: "Guides", youtubeId: "BJi_-DOtB_4" },
+      { title: "RDR2 on Linux is INSANE! Ultra Settings on CachyOS 🔥 Better Than Windows?", category: "Gaming", youtubeId: "ARG8AJznZC0" },
+      { title: "How to install Roblox on Linux !! (Easy way)", category: "Gaming", youtubeId: "WE8qc5IfOoo" },
+      { title: "Live Wallpapers on KDE Plasma – Works on Any Linux", category: "KDE & Ricing", youtubeId: "JfMoTPnzQUg" },
+      { title: "Bazzite vs CachyOS – CS2 Benchmark on Linux (VM Gaming Test)", category: "Gaming", youtubeId: "c1jCfV373qo" },
+      { title: "I Installed CachyOS on a 15-Year-Old Laptop — Here's What Happened", category: "Hardware & VMs", youtubeId: "dPLgPkj8pJI" },
+      { title: "I Tried Gaming on a Virtual Machine (Windows on Linux)", category: "Hardware & VMs", youtubeId: "pGLFsRz-eT8" },
+      { title: "Terminal commands that feel like HACKS!", category: "Terminal & CLI", youtubeId: "N3ZzHpLpKWE" },
+      { title: "Host AI Locally on Linux Using a Spare GPU (Ollama + Multi-GPU Setup on CachyOS)", category: "AI & Containers", youtubeId: "n7Qw0f7IkwU" },
+      { title: "Linux Docker Setup: How to Assign a Spare GPU to Containers", category: "AI & Containers", youtubeId: "cdky391300U" },
+      { title: "How I Use 2 Different NVIDIA GPUs on Linux (Productivity Hack)", category: "Hardware & VMs", youtubeId: "UOLXObo1RRE" },
+      { title: "Minecraft on Linux is INSANE in 2026 (CachyOS Test)", category: "Gaming", youtubeId: "XgHes4uqzTA" },
+      { title: "Your Linux Terminal Can Look This Good", category: "Terminal & CLI", youtubeId: "7-Ohv_MmmNc" },
+      { title: "Install ANY App on CachyOS with Flatpak!", category: "Guides", youtubeId: "CaeTuyDd0g4" },
+      { title: "CS2 on CachyOS - How Many FPS Can You Actually Get?", category: "Gaming", youtubeId: "Vctl3I8g7mA" }
+    ];
+
+    const categories = ["All", ...new Set(VIDEOS.map(v => v.category))];
+    let activeCategory = "All";
+
+    const filterContainer = document.getElementById('filter-buttons');
+    const grid = document.getElementById('video-grid');
+    const countLabel = document.getElementById('video-count');
+
+    function renderFilters() {
+      filterContainer.innerHTML = categories.map(cat => `
+        <button
+          onclick="setCategory('${cat}')"
+          class="px-3.5 py-1.5 rounded-full text-xs font-mono border transition-colors ${
+            activeCategory === cat
+              ? 'bg-accent text-black border-accent font-semibold'
+              : 'bg-surface text-zinc-400 border-borderDark hover:border-zinc-500'
+          }"
+        >
+          ${cat}
+        </button>
+      `).join('');
+    }
+
+    function renderVideos() {
+      const filtered = activeCategory === "All"
+        ? VIDEOS
+        : VIDEOS.filter(v => v.category === activeCategory);
+
+      countLabel.textContent = `Showing ${filtered.length} of ${VIDEOS.length} videos`;
+
+      grid.innerHTML = filtered.map(video => {
+        const link = `https://www.youtube.com/watch?v=${video.youtubeId}`;
+        const thumb = `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`;
+
+        return `
+          <a href="${link}" target="_blank" rel="noopener noreferrer"
+             class="group rounded-xl bg-surface border border-borderDark overflow-hidden card-glow transition-all flex flex-col">
+            <div class="aspect-video bg-[#111] relative overflow-hidden">
+              <img src="${thumb}" alt="${video.title.replace(/"/g, '&quot;')}" loading="lazy"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <span class="font-mono text-xs text-accent">${video.category}</span>
+                <h3 class="font-semibold text-white mt-1 group-hover:text-accent transition-colors leading-snug">
+                  ${video.title}
+                </h3>
+              </div>
+              <span class="font-mono text-xs text-zinc-500">Watch on YouTube &rarr;</span>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    window.setCategory = function(cat) {
+      activeCategory = cat;
+      renderFilters();
+      renderVideos();
+    };
+
+    renderFilters();
+    renderVideos();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
